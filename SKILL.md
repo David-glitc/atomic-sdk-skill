@@ -34,6 +34,16 @@ npm install @atomicprotocol/sdk
 4. Keyed routes need `ATOMIC_API_KEY`; explore / leaderboards / feed are public.
 5. Subpath imports: `@atomicprotocol/sdk/conviction`, `/events`, `/indexer`.
 
+## Get an API key
+
+1. Open https://atomiclabs.cc/dashboard/developer and sign in (wallet / email / X).
+2. In the developer command centre, **Create API key** (name optional).
+3. Copy the secret **once** — only shown on create/rotate.
+4. Store server-side: `ATOMIC_API_KEY=...` — never ship in browser bundles.
+5. Use `AtomicClient.fromApiKey(process.env.ATOMIC_API_KEY!)` or header `x-api-key`.
+
+Rotate/revoke from the same dashboard if a key leaks.
+
 ## Quick start
 
 ```typescript
